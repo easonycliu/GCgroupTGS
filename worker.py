@@ -137,7 +137,7 @@ class Worker(object):
             if task.return_code == None:
                 continue
             assert task._finished_iterations == task._iterations
-            
+
             finished_tasks.append(task)
         
         if len(finished_tasks) > 0:
