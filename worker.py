@@ -87,7 +87,7 @@ class Worker(object):
 
 
     def tgs_init(self):
-        assert subprocess.call(['./hijack/build.sh']) == 0
+        # assert subprocess.call(['./hijack/build.sh']) == 0
         root_path = os.path.abspath('.')
 
         self.tgs_mounts = {
@@ -136,6 +136,10 @@ class Worker(object):
         for job_id, task in self._tasks.items():
             if task.return_code == None:
                 continue
+            print("task cmd: {}".format(task._cmd))
+            print("task return code: {}".format(task.return_code))
+            print("task._finished_iterations: {}".format(task._finished_iterations))
+            print("task._iterations: {}".format(task._iterations))
             assert task._finished_iterations == task._iterations
 
             finished_tasks.append(task)

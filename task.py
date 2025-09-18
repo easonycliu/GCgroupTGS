@@ -44,6 +44,7 @@ class Task(object):
         self._antman_config = job_info.antman_config
         self._antman_status = job_info.antman_status
         self._idle_port = None
+        self._cmd = None
     
 
     def get_idle_port(self):
@@ -202,7 +203,7 @@ class Task(object):
                         '--network', 'host',
                         '--cap-add', 'sys_nice',
                         '-u', 'root',
-                        '--cpuset-cpus', '0-9,20-29', # FIXME: hard code
+                        '--cpuset-cpus', '0-5', # FIXME: hard code
                 ]
             else:
                 cmd = [
@@ -213,7 +214,7 @@ class Task(object):
                         '--network', 'host',
                         '--cap-add', 'sys_nice',
                         '-u', 'root',
-                        '--cpuset-cpus', '0-9,20-29', # FIXME: hard code
+                        '--cpuset-cpus', '0-5', # FIXME: hard code
                 ]
         elif self._priority == 'mig-low':
             if self._job_name == 'megatron-gpt':
@@ -226,7 +227,7 @@ class Task(object):
                             '--network', 'host',
                             '--cap-add', 'sys_nice',
                             '-u', 'root',
-                            '--cpuset-cpus', '0-9,20-29', # FIXME: hard code
+                            '--cpuset-cpus', '0-5', # FIXME: hard code
                     ]
                 elif self._job_id == 3:
                     cmd = [
@@ -237,7 +238,7 @@ class Task(object):
                             '--network', 'host',
                             '--cap-add', 'sys_nice',
                             '-u', 'root',
-                            '--cpuset-cpus', '0-9,20-29', # FIXME: hard code
+                            '--cpuset-cpus', '0-5', # FIXME: hard code
                     ]
             else:
                 cmd = [
@@ -248,7 +249,7 @@ class Task(object):
                         '--network', 'host',
                         '--cap-add', 'sys_nice',
                         '-u', 'root',
-                        '--cpuset-cpus', '0-9,20-29', # FIXME: hard code
+                        '--cpuset-cpus', '0-5', # FIXME: hard code
                 ]
         else:
             cmd = [
@@ -259,7 +260,7 @@ class Task(object):
                     '--network', 'host',
                     '--cap-add', 'sys_nice',
                     '-u', 'root',
-                    '--cpuset-cpus', '0-9,20-29', # FIXME: hard code
+                    '--cpuset-cpus', '0-5', # FIXME: hard code
             ]
         cmd += self.mounts(mount)
 
@@ -299,6 +300,7 @@ class Task(object):
                 # shell=True
             )
 
+        self._cmd = cmd
         return cmd
     
 
