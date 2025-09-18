@@ -134,4 +134,4 @@ results/*
 !.gitkeep
 datasets/*
 
-/runtime/rpc_stubs
+/runtime/rpc_stubs/*
