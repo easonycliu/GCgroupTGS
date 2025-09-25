@@ -469,7 +469,7 @@ CUresult cuMemFree_v2(CUdeviceptr dptr) {
 
 
 CUresult cuMemFree(CUdeviceptr dptr) {
-  return CUDA_ENTRY_CALL(cuda_library_entry, cuMemFree, dptr);
+  return CUDA_ENTRY_CALL(cuda_library_entry, cuMemFree_v2, dptr);
 }
 
 CUresult cuArrayCreate_v2(CUarray *pHandle,
@@ -547,7 +547,7 @@ CUresult cuMemGetInfo_v2(size_t *free, size_t *total) {
 }
 
 CUresult cuMemGetInfo(size_t *free, size_t *total) {
-  CUresult ret = CUDA_ENTRY_CALL(cuda_library_entry, cuMemGetInfo, free, total);
+  CUresult ret = CUDA_ENTRY_CALL(cuda_library_entry, cuMemGetInfo_v2, free, total);
   if (ret != CUDA_SUCCESS)
     return ret;
   *total = (*total > g_spare_memory) ? (*total - g_spare_memory) : 0;
@@ -992,4 +992,97 @@ CUresult cuDevicePrimaryCtxRelease(CUdevice dev) {
   else fprintf(stderr, "[%d] cuDevicePrimaryCtxRelease!\n", device);
 
   return CUDA_ENTRY_CALL(cuda_library_entry, cuDevicePrimaryCtxRelease, dev);
+}
+
+CUresult cuGetProcAddress(const char *symbol,
+                                  void **pfn,
+                                  int cudaVersion,
+                                  cuuint64_t flags,
+                                  CUdriverProcAddressQueryResult *symbolStatus);
+
+CUresult cuGetProcAddress_v2(const char *symbol,
+                                  void **pfn,
+                                  int cudaVersion,
+                                  cuuint64_t flags,
+                                  CUdriverProcAddressQueryResult *symbolStatus);
+
+static entry_t hooked_cuda_entry[] = {
+  { .name = "cuDriverGetVersion", .fn_ptr = cuDriverGetVersion },
+  { .name = "cuInit", .fn_ptr = cuInit },
+  { .name = "cuMemAllocManaged", .fn_ptr = cuMemAllocManaged },
+  { .name = "cuMemAlloc_v2", .fn_ptr = cuMemAlloc_v2 },
+  { .name = "cuMemAlloc", .fn_ptr = cuMemAlloc },
+  { .name = "cuMemAllocPitch_v2", .fn_ptr = cuMemAllocPitch_v2 },
+  { .name = "cuMemAllocPitch", .fn_ptr = cuMemAllocPitch },
+  { .name = "cuMipmappedArrayCreate", .fn_ptr = cuMipmappedArrayCreate },
+  { .name = "cuDeviceTotalMem_v2", .fn_ptr = cuDeviceTotalMem_v2 },
+  { .name = "cuDeviceTotalMem", .fn_ptr = cuDeviceTotalMem },
+  { .name = "cuMemGetInfo_v2", .fn_ptr = cuMemGetInfo_v2 },
+  { .name = "cuMemGetInfo", .fn_ptr = cuMemGetInfo },
+  { .name = "cuStreamCreate", .fn_ptr = cuStreamCreate },
+  { .name = "cuStreamCreateWithPriority", .fn_ptr = cuStreamCreateWithPriority },
+  { .name = "cuLaunchKernel_ptsz", .fn_ptr = cuLaunchKernel_ptsz },
+  { .name = "cuLaunchKernel", .fn_ptr = cuLaunchKernel },
+  { .name = "cuLaunch", .fn_ptr = cuLaunch },
+  { .name = "cuLaunchCooperativeKernel_ptsz", .fn_ptr = cuLaunchCooperativeKernel_ptsz },
+  { .name = "cuLaunchCooperativeKernel", .fn_ptr = cuLaunchCooperativeKernel },
+  { .name = "cuLaunchGrid", .fn_ptr = cuLaunchGrid },
+  { .name = "cuLaunchGridAsync", .fn_ptr = cuLaunchGridAsync },
+  { .name = "cuFuncSetBlockShape", .fn_ptr = cuFuncSetBlockShape },
+  { .name = "cuCtxDestroy_v2", .fn_ptr = cuCtxDestroy_v2 },
+  { .name = "cuCtxDestroy", .fn_ptr = cuCtxDestroy },
+  { .name = "cuCtxPopCurrent_v2", .fn_ptr = cuCtxPopCurrent_v2 },
+  { .name = "cuCtxPopCurrent", .fn_ptr = cuCtxPopCurrent },
+  { .name = "cuDevicePrimaryCtxRetain", .fn_ptr = cuDevicePrimaryCtxRetain },
+  { .name = "cuDevicePrimaryCtxRelease", .fn_ptr = cuDevicePrimaryCtxRelease },
+};
+
+static size_t hooked_cuda_entry_num = sizeof(hooked_cuda_entry) / sizeof(entry_t);
+
+void *load_hooked_cuda_entry(const char *symbol) {
+  size_t hooked_cuda_entry_index;
+  void *fn_ptr = NULL;
+
+  for (hooked_cuda_entry_index = 0; hooked_cuda_entry_index < hooked_cuda_entry_num; ++hooked_cuda_entry_index) {
+    if (strcmp(symbol, hooked_cuda_entry[hooked_cuda_entry_index].name) == 0) {
+      fn_ptr = hooked_cuda_entry[hooked_cuda_entry_index].fn_ptr;
+      break;
+    }
+  }
+
+  return fn_ptr;
+}
+
+CUresult cuGetProcAddress(const char *symbol,
+                                  void **pfn,
+                                  int cudaVersion,
+                                  cuuint64_t flags,
+                                  CUdriverProcAddressQueryResult *symbolStatus) {
+  CUresult ret = CUDA_ENTRY_CALL(cuda_library_entry, cuGetProcAddress, symbol, pfn, cudaVersion, flags, symbolStatus);
+  void *fn_ptr = NULL;
+  if (ret == CUDA_SUCCESS) {
+    fn_ptr = load_hooked_cuda_entry(symbol);
+    if (fn_ptr) {
+      *pfn = fn_ptr;
+    }
+    return CUDA_SUCCESS;
+  }
+  return ret;
+}
+
+CUresult cuGetProcAddress_v2(const char *symbol,
+                                  void **pfn,
+                                  int cudaVersion,
+                                  cuuint64_t flags,
+                                  CUdriverProcAddressQueryResult *symbolStatus) {
+  CUresult ret = CUDA_ENTRY_CALL(cuda_library_entry, cuGetProcAddress_v2, symbol, pfn, cudaVersion, flags, symbolStatus);
+  void *fn_ptr = NULL;
+  if (ret == CUDA_SUCCESS) {
+    fn_ptr = load_hooked_cuda_entry(symbol);
+    if (fn_ptr) {
+      *pfn = fn_ptr;
+    }
+    return CUDA_SUCCESS;
+  }
+  return ret;
 }
