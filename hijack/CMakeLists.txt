@@ -21,6 +21,7 @@ add_library(cuda-control-high-priority SHARED
         include/nvml-subset.h
         include/cuda-helper.h
         include/nvml-helper.h
+        src/cuda_autofwd.c
         src/cuda_originals.c
         src/nvml_entry.c
         src/loader.c)
@@ -36,6 +37,7 @@ add_library(cuda-control-low-priority SHARED
         include/nvml-subset.h
         include/cuda-helper.h
         include/nvml-helper.h
+        src/cuda_autofwd.c
         src/cuda_originals.c
         src/nvml_entry.c
         src/loader.c)

@@ -961,7 +961,396 @@ typedef enum {
   CUDA_ENTRY_ENUM(cuStreamSetAttribute),
   /** cuStreamSetAttribute_ptsz */
   CUDA_ENTRY_ENUM(cuStreamSetAttribute_ptsz),
-
+  /** cuArrayGetMemoryRequirements */
+  CUDA_ENTRY_ENUM(cuArrayGetMemoryRequirements),
+  /** cuArrayGetPlane */
+  CUDA_ENTRY_ENUM(cuArrayGetPlane),
+  /** cuArrayGetSparseProperties */
+  CUDA_ENTRY_ENUM(cuArrayGetSparseProperties),
+  /** cuCheckpointProcessCheckpoint */
+  CUDA_ENTRY_ENUM(cuCheckpointProcessCheckpoint),
+  /** cuCheckpointProcessGetRestoreThreadId */
+  CUDA_ENTRY_ENUM(cuCheckpointProcessGetRestoreThreadId),
+  /** cuCheckpointProcessGetState */
+  CUDA_ENTRY_ENUM(cuCheckpointProcessGetState),
+  /** cuCheckpointProcessLock */
+  CUDA_ENTRY_ENUM(cuCheckpointProcessLock),
+  /** cuCheckpointProcessRestore */
+  CUDA_ENTRY_ENUM(cuCheckpointProcessRestore),
+  /** cuCheckpointProcessUnlock */
+  CUDA_ENTRY_ENUM(cuCheckpointProcessUnlock),
+  /** cuCoredumpGetAttribute */
+  CUDA_ENTRY_ENUM(cuCoredumpGetAttribute),
+  /** cuCoredumpGetAttributeGlobal */
+  CUDA_ENTRY_ENUM(cuCoredumpGetAttributeGlobal),
+  /** cuCoredumpSetAttribute */
+  CUDA_ENTRY_ENUM(cuCoredumpSetAttribute),
+  /** cuCoredumpSetAttributeGlobal */
+  CUDA_ENTRY_ENUM(cuCoredumpSetAttributeGlobal),
+  /** cuCtxCreate_v3 */
+  CUDA_ENTRY_ENUM(cuCtxCreate_v3),
+  /** cuCtxCreate_v4 */
+  CUDA_ENTRY_ENUM(cuCtxCreate_v4),
+  /** cuCtxFromGreenCtx */
+  CUDA_ENTRY_ENUM(cuCtxFromGreenCtx),
+  /** cuCtxGetDevResource */
+  CUDA_ENTRY_ENUM(cuCtxGetDevResource),
+  /** cuCtxGetExecAffinity */
+  CUDA_ENTRY_ENUM(cuCtxGetExecAffinity),
+  /** cuCtxGetId */
+  CUDA_ENTRY_ENUM(cuCtxGetId),
+  /** cuCtxRecordEvent */
+  CUDA_ENTRY_ENUM(cuCtxRecordEvent),
+  /** cuCtxSetFlags */
+  CUDA_ENTRY_ENUM(cuCtxSetFlags),
+  /** cuCtxWaitEvent */
+  CUDA_ENTRY_ENUM(cuCtxWaitEvent),
+  /** cuDevResourceGenerateDesc */
+  CUDA_ENTRY_ENUM(cuDevResourceGenerateDesc),
+  /** cuDeviceGetUuid_v2 */
+  CUDA_ENTRY_ENUM(cuDeviceGetUuid_v2),
+  /** cuDeviceGetLuid */
+  CUDA_ENTRY_ENUM(cuDeviceGetLuid),
+  /** cuDeviceGetTexture1DLinearMaxWidth */
+  CUDA_ENTRY_ENUM(cuDeviceGetTexture1DLinearMaxWidth),
+  /** cuDeviceGetMemPool */
+  CUDA_ENTRY_ENUM(cuDeviceGetMemPool),
+  /** cuDeviceGetDefaultMemPool */
+  CUDA_ENTRY_ENUM(cuDeviceGetDefaultMemPool),
+  /** cuDeviceGetExecAffinitySupport */
+  CUDA_ENTRY_ENUM(cuDeviceGetExecAffinitySupport),
+  /** cuDeviceGetGraphMemAttribute */
+  CUDA_ENTRY_ENUM(cuDeviceGetGraphMemAttribute),
+  /** cuDeviceGetDevResource */
+  CUDA_ENTRY_ENUM(cuDeviceGetDevResource),
+  /** cuDeviceGraphMemTrim */
+  CUDA_ENTRY_ENUM(cuDeviceGraphMemTrim),
+  /** cuDeviceRegisterAsyncNotification */
+  CUDA_ENTRY_ENUM(cuDeviceRegisterAsyncNotification),
+  /** cuDeviceSetGraphMemAttribute */
+  CUDA_ENTRY_ENUM(cuDeviceSetGraphMemAttribute),
+  /** cuDeviceSetMemPool */
+  CUDA_ENTRY_ENUM(cuDeviceSetMemPool),
+  /** cuDeviceUnregisterAsyncNotification */
+  CUDA_ENTRY_ENUM(cuDeviceUnregisterAsyncNotification),
+  /** cuEventElapsedTime_v2 */
+  CUDA_ENTRY_ENUM(cuEventElapsedTime_v2),
+  /** cuEventRecordWithFlags */
+  CUDA_ENTRY_ENUM(cuEventRecordWithFlags),
+  /** cuFlushGPUDirectRDMAWrites */
+  CUDA_ENTRY_ENUM(cuFlushGPUDirectRDMAWrites),
+  /** cuFuncGetName */
+  CUDA_ENTRY_ENUM(cuFuncGetName),
+  /** cuFuncGetParamInfo */
+  CUDA_ENTRY_ENUM(cuFuncGetParamInfo),
+  /** cuFuncIsLoaded */
+  CUDA_ENTRY_ENUM(cuFuncIsLoaded),
+  /** cuFuncLoad */
+  CUDA_ENTRY_ENUM(cuFuncLoad),
+  /** cuGetProcAddress */
+  CUDA_ENTRY_ENUM(cuGetProcAddress),
+  /** cuGraphAddBatchMemOpNode */
+  CUDA_ENTRY_ENUM(cuGraphAddBatchMemOpNode),
+  /** cuGraphAddDependencies_v2 */
+  CUDA_ENTRY_ENUM(cuGraphAddDependencies_v2),
+  /** cuGraphAddEventRecordNode */
+  CUDA_ENTRY_ENUM(cuGraphAddEventRecordNode),
+  /** cuGraphAddEventWaitNode */
+  CUDA_ENTRY_ENUM(cuGraphAddEventWaitNode),
+  /** cuGraphAddExternalSemaphoresSignalNode */
+  CUDA_ENTRY_ENUM(cuGraphAddExternalSemaphoresSignalNode),
+  /** cuGraphAddExternalSemaphoresWaitNode */
+  CUDA_ENTRY_ENUM(cuGraphAddExternalSemaphoresWaitNode),
+  /** cuGraphAddMemAllocNode */
+  CUDA_ENTRY_ENUM(cuGraphAddMemAllocNode),
+  /** cuGraphAddMemFreeNode */
+  CUDA_ENTRY_ENUM(cuGraphAddMemFreeNode),
+  /** cuGraphAddNode */
+  CUDA_ENTRY_ENUM(cuGraphAddNode),
+  /** cuGraphAddNode_v2 */
+  CUDA_ENTRY_ENUM(cuGraphAddNode_v2),
+  /** cuGraphBatchMemOpNodeGetParams */
+  CUDA_ENTRY_ENUM(cuGraphBatchMemOpNodeGetParams),
+  /** cuGraphBatchMemOpNodeSetParams */
+  CUDA_ENTRY_ENUM(cuGraphBatchMemOpNodeSetParams),
+  /** cuGraphConditionalHandleCreate */
+  CUDA_ENTRY_ENUM(cuGraphConditionalHandleCreate),
+  /** cuGraphDebugDotPrint */
+  CUDA_ENTRY_ENUM(cuGraphDebugDotPrint),
+  /** cuGraphEventRecordNodeGetEvent */
+  CUDA_ENTRY_ENUM(cuGraphEventRecordNodeGetEvent),
+  /** cuGraphEventRecordNodeSetEvent */
+  CUDA_ENTRY_ENUM(cuGraphEventRecordNodeSetEvent),
+  /** cuGraphEventWaitNodeGetEvent */
+  CUDA_ENTRY_ENUM(cuGraphEventWaitNodeGetEvent),
+  /** cuGraphEventWaitNodeSetEvent */
+  CUDA_ENTRY_ENUM(cuGraphEventWaitNodeSetEvent),
+  /** cuGraphExecBatchMemOpNodeSetParams */
+  CUDA_ENTRY_ENUM(cuGraphExecBatchMemOpNodeSetParams),
+  /** cuGraphExecChildGraphNodeSetParams */
+  CUDA_ENTRY_ENUM(cuGraphExecChildGraphNodeSetParams),
+  /** cuGraphExecEventRecordNodeSetEvent */
+  CUDA_ENTRY_ENUM(cuGraphExecEventRecordNodeSetEvent),
+  /** cuGraphExecEventWaitNodeSetEvent */
+  CUDA_ENTRY_ENUM(cuGraphExecEventWaitNodeSetEvent),
+  /** cuGraphExecExternalSemaphoresSignalNodeSetParams */
+  CUDA_ENTRY_ENUM(cuGraphExecExternalSemaphoresSignalNodeSetParams),
+  /** cuGraphExecExternalSemaphoresWaitNodeSetParams */
+  CUDA_ENTRY_ENUM(cuGraphExecExternalSemaphoresWaitNodeSetParams),
+  /** cuGraphExecGetFlags */
+  CUDA_ENTRY_ENUM(cuGraphExecGetFlags),
+  /** cuGraphExecNodeSetParams */
+  CUDA_ENTRY_ENUM(cuGraphExecNodeSetParams),
+  /** cuGraphExternalSemaphoresSignalNodeGetParams */
+  CUDA_ENTRY_ENUM(cuGraphExternalSemaphoresSignalNodeGetParams),
+  /** cuGraphExternalSemaphoresSignalNodeSetParams */
+  CUDA_ENTRY_ENUM(cuGraphExternalSemaphoresSignalNodeSetParams),
+  /** cuGraphExternalSemaphoresWaitNodeGetParams */
+  CUDA_ENTRY_ENUM(cuGraphExternalSemaphoresWaitNodeGetParams),
+  /** cuGraphExternalSemaphoresWaitNodeSetParams */
+  CUDA_ENTRY_ENUM(cuGraphExternalSemaphoresWaitNodeSetParams),
+  /** cuGraphGetEdges_v2 */
+  CUDA_ENTRY_ENUM(cuGraphGetEdges_v2),
+  /** cuGraphInstantiateWithParams */
+  CUDA_ENTRY_ENUM(cuGraphInstantiateWithParams),
+  /** cuGraphMemAllocNodeGetParams */
+  CUDA_ENTRY_ENUM(cuGraphMemAllocNodeGetParams),
+  /** cuGraphMemFreeNodeGetParams */
+  CUDA_ENTRY_ENUM(cuGraphMemFreeNodeGetParams),
+  /** cuGraphNodeGetDependencies_v2 */
+  CUDA_ENTRY_ENUM(cuGraphNodeGetDependencies_v2),
+  /** cuGraphNodeGetDependentNodes_v2 */
+  CUDA_ENTRY_ENUM(cuGraphNodeGetDependentNodes_v2),
+  /** cuGraphNodeGetEnabled */
+  CUDA_ENTRY_ENUM(cuGraphNodeGetEnabled),
+  /** cuGraphNodeSetEnabled */
+  CUDA_ENTRY_ENUM(cuGraphNodeSetEnabled),
+  /** cuGraphNodeSetParams */
+  CUDA_ENTRY_ENUM(cuGraphNodeSetParams),
+  /** cuGraphReleaseUserObject */
+  CUDA_ENTRY_ENUM(cuGraphReleaseUserObject),
+  /** cuGraphRemoveDependencies_v2 */
+  CUDA_ENTRY_ENUM(cuGraphRemoveDependencies_v2),
+  /** cuGraphRetainUserObject */
+  CUDA_ENTRY_ENUM(cuGraphRetainUserObject),
+  /** cuGraphUpload */
+  CUDA_ENTRY_ENUM(cuGraphUpload),
+  /** cuGreenCtxCreate */
+  CUDA_ENTRY_ENUM(cuGreenCtxCreate),
+  /** cuGreenCtxDestroy */
+  CUDA_ENTRY_ENUM(cuGreenCtxDestroy),
+  /** cuGreenCtxGetDevResource */
+  CUDA_ENTRY_ENUM(cuGreenCtxGetDevResource),
+  /** cuGreenCtxRecordEvent */
+  CUDA_ENTRY_ENUM(cuGreenCtxRecordEvent),
+  /** cuGreenCtxStreamCreate */
+  CUDA_ENTRY_ENUM(cuGreenCtxStreamCreate),
+  /** cuGreenCtxWaitEvent */
+  CUDA_ENTRY_ENUM(cuGreenCtxWaitEvent),
+  /** cuKernelGetAttribute */
+  CUDA_ENTRY_ENUM(cuKernelGetAttribute),
+  /** cuKernelGetFunction */
+  CUDA_ENTRY_ENUM(cuKernelGetFunction),
+  /** cuKernelGetLibrary */
+  CUDA_ENTRY_ENUM(cuKernelGetLibrary),
+  /** cuKernelGetName */
+  CUDA_ENTRY_ENUM(cuKernelGetName),
+  /** cuKernelGetParamInfo */
+  CUDA_ENTRY_ENUM(cuKernelGetParamInfo),
+  /** cuKernelSetAttribute */
+  CUDA_ENTRY_ENUM(cuKernelSetAttribute),
+  /** cuKernelSetCacheConfig */
+  CUDA_ENTRY_ENUM(cuKernelSetCacheConfig),
+  /** cuLaunchKernelEx */
+  CUDA_ENTRY_ENUM(cuLaunchKernelEx),
+  /** cuLibraryEnumerateKernels */
+  CUDA_ENTRY_ENUM(cuLibraryEnumerateKernels),
+  /** cuLibraryGetGlobal */
+  CUDA_ENTRY_ENUM(cuLibraryGetGlobal),
+  /** cuLibraryGetKernel */
+  CUDA_ENTRY_ENUM(cuLibraryGetKernel),
+  /** cuLibraryGetKernelCount */
+  CUDA_ENTRY_ENUM(cuLibraryGetKernelCount),
+  /** cuLibraryGetManaged */
+  CUDA_ENTRY_ENUM(cuLibraryGetManaged),
+  /** cuLibraryGetModule */
+  CUDA_ENTRY_ENUM(cuLibraryGetModule),
+  /** cuLibraryGetUnifiedFunction */
+  CUDA_ENTRY_ENUM(cuLibraryGetUnifiedFunction),
+  /** cuLibraryUnload */
+  CUDA_ENTRY_ENUM(cuLibraryUnload),
+  /** cuLogsCurrent */
+  CUDA_ENTRY_ENUM(cuLogsCurrent),
+  /** cuLogsDumpToFile */
+  CUDA_ENTRY_ENUM(cuLogsDumpToFile),
+  /** cuLogsDumpToMemory */
+  CUDA_ENTRY_ENUM(cuLogsDumpToMemory),
+  /** cuLogsRegisterCallback */
+  CUDA_ENTRY_ENUM(cuLogsRegisterCallback),
+  /** cuLogsUnregisterCallback */
+  CUDA_ENTRY_ENUM(cuLogsUnregisterCallback),
+  /** cuMemAdvise_v2 */
+  CUDA_ENTRY_ENUM(cuMemAdvise_v2),
+  /** cuMemAllocAsync */
+  CUDA_ENTRY_ENUM(cuMemAllocAsync),
+  /** cuMemAllocFromPoolAsync */
+  CUDA_ENTRY_ENUM(cuMemAllocFromPoolAsync),
+  /** cuMemFreeAsync */
+  CUDA_ENTRY_ENUM(cuMemFreeAsync),
+  /** cuMemGetHandleForAddressRange */
+  CUDA_ENTRY_ENUM(cuMemGetHandleForAddressRange),
+  /** cuMemMapArrayAsync */
+  CUDA_ENTRY_ENUM(cuMemMapArrayAsync),
+  /** cuMemPoolCreate */
+  CUDA_ENTRY_ENUM(cuMemPoolCreate),
+  /** cuMemPoolDestroy */
+  CUDA_ENTRY_ENUM(cuMemPoolDestroy),
+  /** cuMemPoolExportPointer */
+  CUDA_ENTRY_ENUM(cuMemPoolExportPointer),
+  /** cuMemPoolExportToShareableHandle */
+  CUDA_ENTRY_ENUM(cuMemPoolExportToShareableHandle),
+  /** cuMemPoolGetAccess */
+  CUDA_ENTRY_ENUM(cuMemPoolGetAccess),
+  /** cuMemPoolGetAttribute */
+  CUDA_ENTRY_ENUM(cuMemPoolGetAttribute),
+  /** cuMemPoolImportPointer */
+  CUDA_ENTRY_ENUM(cuMemPoolImportPointer),
+  /** cuMemPoolSetAccess */
+  CUDA_ENTRY_ENUM(cuMemPoolSetAccess),
+  /** cuMemPoolSetAttribute */
+  CUDA_ENTRY_ENUM(cuMemPoolSetAttribute),
+  /** cuMemPoolTrimTo */
+  CUDA_ENTRY_ENUM(cuMemPoolTrimTo),
+  /** cuMemPrefetchAsync_v2 */
+  CUDA_ENTRY_ENUM(cuMemPrefetchAsync_v2),
+  /** cuMipmappedArrayGetMemoryRequirements */
+  CUDA_ENTRY_ENUM(cuMipmappedArrayGetMemoryRequirements),
+  /** cuMipmappedArrayGetSparseProperties */
+  CUDA_ENTRY_ENUM(cuMipmappedArrayGetSparseProperties),
+  /** cuModuleEnumerateFunctions */
+  CUDA_ENTRY_ENUM(cuModuleEnumerateFunctions),
+  /** cuModuleGetFunctionCount */
+  CUDA_ENTRY_ENUM(cuModuleGetFunctionCount),
+  /** cuModuleGetLoadingMode */
+  CUDA_ENTRY_ENUM(cuModuleGetLoadingMode),
+  /** cuMulticastAddDevice */
+  CUDA_ENTRY_ENUM(cuMulticastAddDevice),
+  /** cuMulticastBindAddr */
+  CUDA_ENTRY_ENUM(cuMulticastBindAddr),
+  /** cuMulticastBindMem */
+  CUDA_ENTRY_ENUM(cuMulticastBindMem),
+  /** cuMulticastCreate */
+  CUDA_ENTRY_ENUM(cuMulticastCreate),
+  /** cuMulticastGetGranularity */
+  CUDA_ENTRY_ENUM(cuMulticastGetGranularity),
+  /** cuMulticastUnbind */
+  CUDA_ENTRY_ENUM(cuMulticastUnbind),
+  /** cuOccupancyMaxActiveClusters */
+  CUDA_ENTRY_ENUM(cuOccupancyMaxActiveClusters),
+  /** cuOccupancyMaxPotentialClusterSize */
+  CUDA_ENTRY_ENUM(cuOccupancyMaxPotentialClusterSize),
+  /** cuStreamBatchMemOp_v2 */
+  CUDA_ENTRY_ENUM(cuStreamBatchMemOp_v2),
+  /** cuStreamBeginCaptureToGraph */
+  CUDA_ENTRY_ENUM(cuStreamBeginCaptureToGraph),
+  /** cuStreamGetCaptureInfo_v2 */
+  CUDA_ENTRY_ENUM(cuStreamGetCaptureInfo_v2),
+  /** cuStreamGetCaptureInfo_v3 */
+  CUDA_ENTRY_ENUM(cuStreamGetCaptureInfo_v3),
+  /** cuStreamGetCtx_v2 */
+  CUDA_ENTRY_ENUM(cuStreamGetCtx_v2),
+  /** cuStreamGetDevice */
+  CUDA_ENTRY_ENUM(cuStreamGetDevice),
+  /** cuStreamGetGreenCtx */
+  CUDA_ENTRY_ENUM(cuStreamGetGreenCtx),
+  /** cuStreamGetId */
+  CUDA_ENTRY_ENUM(cuStreamGetId),
+  /** cuStreamUpdateCaptureDependencies */
+  CUDA_ENTRY_ENUM(cuStreamUpdateCaptureDependencies),
+  /** cuStreamUpdateCaptureDependencies_v2 */
+  CUDA_ENTRY_ENUM(cuStreamUpdateCaptureDependencies_v2),
+  /** cuStreamWaitValue32_v2 */
+  CUDA_ENTRY_ENUM(cuStreamWaitValue32_v2),
+  /** cuStreamWaitValue64_v2 */
+  CUDA_ENTRY_ENUM(cuStreamWaitValue64_v2),
+  /** cuStreamWriteValue32_v2 */
+  CUDA_ENTRY_ENUM(cuStreamWriteValue32_v2),
+  /** cuStreamWriteValue64_v2 */
+  CUDA_ENTRY_ENUM(cuStreamWriteValue64_v2),
+  /** cuTensorMapEncodeIm2col */
+  CUDA_ENTRY_ENUM(cuTensorMapEncodeIm2col),
+  /** cuTensorMapEncodeIm2colWide */
+  CUDA_ENTRY_ENUM(cuTensorMapEncodeIm2colWide),
+  /** cuTensorMapEncodeTiled */
+  CUDA_ENTRY_ENUM(cuTensorMapEncodeTiled),
+  /** cuTensorMapReplaceAddress */
+  CUDA_ENTRY_ENUM(cuTensorMapReplaceAddress),
+  /** cuUserObjectRelease */
+  CUDA_ENTRY_ENUM(cuUserObjectRelease),
+  /** cuUserObjectRetain */
+  CUDA_ENTRY_ENUM(cuUserObjectRetain),
+  /** cuLibraryLoadData */
+  CUDA_ENTRY_ENUM(cuLibraryLoadData),
+  /** cuLibraryLoadFromFile */
+  CUDA_ENTRY_ENUM(cuLibraryLoadFromFile),
+  /** cuEventRecordWithFlags_ptsz */
+  CUDA_ENTRY_ENUM(cuEventRecordWithFlags_ptsz),
+  /** cuGetProcAddress_v2 */
+  CUDA_ENTRY_ENUM(cuGetProcAddress_v2),
+  /** cuGraphAddKernelNode_v2 */
+  CUDA_ENTRY_ENUM(cuGraphAddKernelNode_v2),
+  /** cuGraphExecKernelNodeSetParams_v2 */
+  CUDA_ENTRY_ENUM(cuGraphExecKernelNodeSetParams_v2),
+  /** cuGraphExecUpdate_v2 */
+  CUDA_ENTRY_ENUM(cuGraphExecUpdate_v2),
+  /** cuGraphInstantiateWithFlags */
+  CUDA_ENTRY_ENUM(cuGraphInstantiateWithFlags),
+  /** cuGraphInstantiateWithParams_ptsz */
+  CUDA_ENTRY_ENUM(cuGraphInstantiateWithParams_ptsz),
+  /** cuGraphKernelNodeGetParams_v2 */
+  CUDA_ENTRY_ENUM(cuGraphKernelNodeGetParams_v2),
+  /** cuGraphKernelNodeSetParams_v2 */
+  CUDA_ENTRY_ENUM(cuGraphKernelNodeSetParams_v2),
+  /** cuGraphUpload_ptsz */
+  CUDA_ENTRY_ENUM(cuGraphUpload_ptsz),
+  /** cuIpcOpenMemHandle_v2 */
+  CUDA_ENTRY_ENUM(cuIpcOpenMemHandle_v2),
+  /** cuLaunchKernelEx_ptsz */
+  CUDA_ENTRY_ENUM(cuLaunchKernelEx_ptsz),
+  /** cuMemAllocAsync_ptsz */
+  CUDA_ENTRY_ENUM(cuMemAllocAsync_ptsz),
+  /** cuMemAllocFromPoolAsync_ptsz */
+  CUDA_ENTRY_ENUM(cuMemAllocFromPoolAsync_ptsz),
+  /** cuMemFreeAsync_ptsz */
+  CUDA_ENTRY_ENUM(cuMemFreeAsync_ptsz),
+  /** cuMemPoolImportFromShareableHandle */
+  CUDA_ENTRY_ENUM(cuMemPoolImportFromShareableHandle),
+  /** cuMemPrefetchAsync_v2_ptsz */
+  CUDA_ENTRY_ENUM(cuMemPrefetchAsync_v2_ptsz),
+  /** cuMemcpy3DBatchAsync */
+  CUDA_ENTRY_ENUM(cuMemcpy3DBatchAsync),
+  /** cuMemcpy3DBatchAsync_ptsz */
+  CUDA_ENTRY_ENUM(cuMemcpy3DBatchAsync_ptsz),
+  /** cuMemcpyBatchAsync */
+  CUDA_ENTRY_ENUM(cuMemcpyBatchAsync),
+  /** cuMemcpyBatchAsync_ptsz */
+  CUDA_ENTRY_ENUM(cuMemcpyBatchAsync_ptsz),
+  /** cuStreamBeginCaptureToGraph_ptsz */
+  CUDA_ENTRY_ENUM(cuStreamBeginCaptureToGraph_ptsz),
+  /** cuStreamGetCaptureInfo_v2_ptsz */
+  CUDA_ENTRY_ENUM(cuStreamGetCaptureInfo_v2_ptsz),
+  /** cuStreamGetCaptureInfo_v3_ptsz */
+  CUDA_ENTRY_ENUM(cuStreamGetCaptureInfo_v3_ptsz),
+  /** cuStreamGetDevice_ptsz */
+  CUDA_ENTRY_ENUM(cuStreamGetDevice_ptsz),
+  /** cuStreamGetId_ptsz */
+  CUDA_ENTRY_ENUM(cuStreamGetId_ptsz),
+  /** cuStreamUpdateCaptureDependencies_ptsz */
+  CUDA_ENTRY_ENUM(cuStreamUpdateCaptureDependencies_ptsz),
+  /** cuStreamUpdateCaptureDependencies_v2_ptsz */
+  CUDA_ENTRY_ENUM(cuStreamUpdateCaptureDependencies_v2_ptsz),
+  /** cuUserObjectCreate */
+  CUDA_ENTRY_ENUM(cuUserObjectCreate),
   CUDA_ENTRY_END
 } cuda_entry_enum_t;
 
@@ -979,6 +1368,12 @@ typedef void (*cuda_debug_void_sym_t)();
  * CUDA library debug result function pointer
  */
 typedef CUDBGResult (*cuda_debug_result_sym_t)();
+
+typedef enum CUdriverProcAddressQueryResult_st {
+	CU_GET_PROC_ADDRESS_SUCCESS = 0,
+	CU_GET_PROC_ADDRESS_SYMBOL_NOT_FOUND = 1,
+	CU_GET_PROC_ADDRESS_VERSION_NOT_SUFFICIENT = 2
+} CUdriverProcAddressQueryResult;
 
 #ifdef __cplusplus
 }

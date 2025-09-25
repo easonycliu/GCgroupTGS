@@ -147,6 +147,21 @@ class Task(object):
         bash_cmd += f' --job_id {self._job_id}'
         return bash_cmd
 
+    def vllm(self):
+        bash_cmd = f'python /cluster/workloads/vllm_infer.py --batch_size {self._batch_size}'
+        bash_cmd += f' --scheduler_ip {self._scheduler_ip}'
+        bash_cmd += f' --trainer_port {self.get_idle_port()}'
+        bash_cmd += f' --job_id {self._job_id}'
+        return bash_cmd
+
+    def diffusion(self):
+        bash_cmd = f'python3 /cluster/workloads/diffusion_infer.py --batch_size 1'
+        bash_cmd += f' --num_inference_steps 5'
+        bash_cmd += f' --scheduler_ip {self._scheduler_ip}'
+        bash_cmd += f' --trainer_port {self.get_idle_port()}'
+        bash_cmd += f' --job_id {self._job_id}'
+        return bash_cmd
+
 
     def run(self, mount: list):
         bash_cmd = ''
@@ -172,6 +187,10 @@ class Task(object):
             bash_cmd = self.megatron_gpt()
         # elif self._job_name == 'tf-resnet-eager':
         #     bash_cmd = self.tf_resnet_eager()
+        elif self._job_name == 'vllm':
+            bash_cmd = self.vllm()
+        elif self._job_name == 'diffusion':
+            bash_cmd = self.diffusion()
         else:
             raise Exception('wrong model name')
         if self._priority == 'high':
