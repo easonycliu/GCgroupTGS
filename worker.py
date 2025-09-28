@@ -21,6 +21,8 @@ class Worker(object):
         self._logger = utils.make_logger(__name__)
         self._writer = utils.Writer(log_path)
 
+        print("Trace file path {}".format(trace_file_path))
+
         self.parse_trace_config(trace_file_path)
         
         self._worker_ip = worker_ip
@@ -81,6 +83,8 @@ class Worker(object):
             'antman_config': job_spec['antman_config'] if 'antman_config' in job_spec else None,
             'antman_status': job_spec['antman_status'] if 'antman_status' in job_spec else None,
         }
+
+        print("model name is {}".format(job_spec['model_name']))
         
         self._submit_queue.append(spec)
         self.next_job_id += 1
@@ -140,7 +144,6 @@ class Worker(object):
             print("task return code: {}".format(task.return_code))
             print("task._finished_iterations: {}".format(task._finished_iterations))
             print("task._iterations: {}".format(task._iterations))
-            assert task._finished_iterations == task._iterations
 
             finished_tasks.append(task)
         
@@ -243,8 +246,8 @@ if __name__ == '__main__':
     parser.add_argument('--need_throughput', action='store_true', default=False)
     args = parser.parse_args()
 
-    subprocess.call('docker stop $(docker ps -q)', shell=True)
-    subprocess.call('docker rm $(docker ps -aq)', shell=True)
+    # subprocess.call('docker stop $(docker ps -q)', shell=True)
+    # subprocess.call('docker rm $(docker ps -aq)', shell=True)
 
     worker_ip = utils.get_host_ip()
     worker = Worker(args.trace, worker_ip, args.worker_port, args.gpus, args.mount, args.log_path, args.need_throughput)

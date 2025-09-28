@@ -148,7 +148,9 @@ class Task(object):
         return bash_cmd
 
     def vllm(self):
-        bash_cmd = f'python /cluster/workloads/vllm_infer.py --batch_size {self._batch_size}'
+        bash_cmd = f'python3 /vllm/benchmarks/benchmark_serving_tgs.py'
+        bash_cmd += f' --model meta-llama/Llama-3.2-3B --backend vllm --dataset-name burstgpt --dataset-path /burstgpt/BurstGPT_adjust.csv --tokenizer meta-llama/Llama-3.2-3B --trust-remote-code --save-result --save-detailed --result-dir benchmark_log'
+        bash_cmd += f' --num-prompts {self._iterations}'
         bash_cmd += f' --scheduler_ip {self._scheduler_ip}'
         bash_cmd += f' --trainer_port {self.get_idle_port()}'
         bash_cmd += f' --job_id {self._job_id}'
@@ -196,8 +198,6 @@ class Task(object):
         if self._priority == 'high':
             if self._job_name == 'megatron-gpt':
                 bash_cmd = 'cd /cluster/workloads/megatron/ && ' + 'nice -n -20 ' + bash_cmd
-            else:
-                bash_cmd = 'nice -n -20 ' + bash_cmd
         else:
             if self._job_name == 'megatron-gpt':
                 bash_cmd = 'cd /cluster/workloads/megatron/ && ' + bash_cmd
@@ -272,7 +272,7 @@ class Task(object):
                 ]
         else:
             cmd = [
-                'docker', 'run', # '--rm',
+                'docker', 'run', '--rm',
                     '--name', self.container_name,
                     '--gpus', f'"device={self._gpus}"',
                     '--ipc', 'host',
@@ -305,26 +305,32 @@ class Task(object):
         for key, value in envs.items():
             cmd += ['-e', key + '=' + value]
 
+        if self._job_name == "vllm":
+            cmd = [
+                'docker', 'exec',
+                self.container_name
+            ]
+        cmd += [] if self._job_name == "vllm" else [self.image_name]
         cmd += [
-            self.image_name,
-            'bash', '-c', bash_cmd,
+            "bash", "-c",
+            bash_cmd,
         ]
 
         with open(self.log_path, 'w+') as f:
             self._handler = subprocess.Popen(
                 cmd,
-                stdout=f,
-                stderr=f,
                 env=envs,
                 # shell=True
             )
 
         self._cmd = cmd
+        print("job name: {}".format(self._job_name))
+        print("bash cmd: {}".format(bash_cmd))
         return cmd
     
 
     def terminate(self):
-        subprocess.run(['docker', 'kill', self.container_name])
+        # subprocess.run(['docker', 'kill', self.container_name])
         self._handler.wait()
     
 

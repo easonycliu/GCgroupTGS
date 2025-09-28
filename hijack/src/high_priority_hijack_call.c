@@ -351,23 +351,13 @@ static inline void initialization(CUdevice device) {
 
 /** hijack entrypoint */
 CUresult cuDriverGetVersion(int *driverVersion) {
-  CUresult ret;
-
-  load_necessary_data();
-
-  ret = CUDA_ENTRY_CALL(cuda_library_entry, cuDriverGetVersion, driverVersion);
-  return ret;
+  printf("cuDriverGetVersion called\n");
+  return CUDA_ENTRY_CALL(cuda_library_entry, cuDriverGetVersion, driverVersion);
 }
 
 CUresult cuInit(unsigned int flag) {
-  CUresult ret;
-
-  fprintf(stderr, "[cuInit] thread %lu\n", (unsigned long)syscall(SYS_gettid));
-
-  load_necessary_data();
-
-  ret = CUDA_ENTRY_CALL(cuda_library_entry, cuInit, flag);
-  return ret;
+  printf("cuInit called\n");
+  return CUDA_ENTRY_CALL(cuda_library_entry, cuInit, flag);
 }
 
 CUresult cuMemAllocManaged(CUdeviceptr *dptr, size_t bytesize,
@@ -407,6 +397,7 @@ CUresult cuMemAlloc_v2(CUdeviceptr *dptr, size_t bytesize) {
 CUresult cuMemAlloc(CUdeviceptr *dptr, size_t bytesize) {
   CUresult ret;
 
+  printf("Calling cuMemAlloc, forwarding to cuMemAllocManaged\n");
   ret = CUDA_ENTRY_CALL(cuda_library_entry, cuMemAllocManaged, dptr, bytesize,
                         1);
 
@@ -1035,6 +1026,8 @@ static entry_t hooked_cuda_entry[] = {
   { .name = "cuCtxPopCurrent", .fn_ptr = cuCtxPopCurrent },
   { .name = "cuDevicePrimaryCtxRetain", .fn_ptr = cuDevicePrimaryCtxRetain },
   { .name = "cuDevicePrimaryCtxRelease", .fn_ptr = cuDevicePrimaryCtxRelease },
+  { .name = "cuGetProcAddress", .fn_ptr = cuGetProcAddress },
+  { .name = "cuGetProcAddress_v2", .fn_ptr = cuGetProcAddress_v2 },
 };
 
 static size_t hooked_cuda_entry_num = sizeof(hooked_cuda_entry) / sizeof(entry_t);
