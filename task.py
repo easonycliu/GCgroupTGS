@@ -2,6 +2,7 @@ import subprocess
 import os
 from time import time
 import utils
+from datetime import datetime
 
 
 class JobInfo(object):
@@ -149,7 +150,7 @@ class Task(object):
 
     def vllm(self):
         bash_cmd = f'python3 /vllm/benchmarks/benchmark_serving_tgs.py'
-        bash_cmd += f' --model meta-llama/Llama-3.2-3B --backend vllm --dataset-name burstgpt --dataset-path /burstgpt/BurstGPT_adjust.csv --tokenizer meta-llama/Llama-3.2-3B --trust-remote-code --save-result --save-detailed --result-dir benchmark_log'
+        bash_cmd += f' --model meta-llama/Llama-3.2-3B --backend vllm --dataset-name burstgpt --dataset-path /burstgpt/BurstGPT_adjust.csv --tokenizer meta-llama/Llama-3.2-3B --trust-remote-code --save-result --save-detailed --result-dir /vllm/benchmark_log'
         bash_cmd += f' --num-prompts {self._iterations}'
         bash_cmd += f' --scheduler_ip {self._scheduler_ip}'
         bash_cmd += f' --trainer_port {self.get_idle_port()}'
@@ -157,8 +158,7 @@ class Task(object):
         return bash_cmd
 
     def diffusion(self):
-        bash_cmd = f'python3 /cluster/workloads/diffusion_infer.py --batch_size 1'
-        bash_cmd += f' --num_inference_steps 5'
+        bash_cmd = f'python3 /cluster/workloads/diffusion_infer.py --dataset_path /exp/vidprom.txt --log_file /exp/diffusion_outputs/stats-{datetime.now().strftime("%Y%m%d-%H%M%S")}.txt'
         bash_cmd += f' --scheduler_ip {self._scheduler_ip}'
         bash_cmd += f' --trainer_port {self.get_idle_port()}'
         bash_cmd += f' --job_id {self._job_id}'

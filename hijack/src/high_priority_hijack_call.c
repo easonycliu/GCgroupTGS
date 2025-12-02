@@ -102,8 +102,10 @@ static int open_clientfd(CUdevice device) {
   uuid_str[32] = 0;
 
   sprintf(SOCKET_PATH, "/etc/gsharing/rate_%s.sock", uuid_str);
-  if (access(SOCKET_PATH, 0) != 0)
+  if (access(SOCKET_PATH, 0) != 0) {
+    fprintf(stderr, "Failed to access %s\n", SOCKET_PATH);
     return -1;
+  }
 
   addr.sun_family = AF_UNIX;
   strncpy(addr.sun_path, SOCKET_PATH, sizeof(addr.sun_path));
@@ -258,6 +260,7 @@ static void *rate_watcher(void *v_device) {
       }
     }
 
+	fprintf(stderr, "Closing client fd\n");
     close(clientfd);
 
     max_rate *= 0.8;

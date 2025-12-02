@@ -42,7 +42,7 @@ static int g_active_gpu[GPU_MAX_NUM] = {};
 static CUuuid g_uuid[GPU_MAX_NUM];
 static int g_gpu_id[GPU_MAX_NUM];
 
-const long long LIMIT_INITIALIZER = 20000;
+const long long LIMIT_INITIALIZER = 2000000;
 const long long RATE_MIN = 1000;
 
 #define TGS_SLOW_START 0
@@ -316,6 +316,7 @@ static const long long update_rate_limit(int *p_state, CUdevice device, double r
   rate_limit = (rate_limit <= 0) ? 0 : rate_limit;
 
   g_rate_limit[device] = rate_limit;
+  fprintf(stderr, "Update rate limit to %d\n", rate_limit);
   return rate_limit;
 }
 
@@ -415,9 +416,10 @@ static void *limit_manager(void *v_device) {
     int continue_flag = 0;
 
 profile:
-    for (int t = 1; t <= PREWARM_TIME + PROFILE_TIME || continue_flag; ++t) {
+    for (int t = 1; t <= PREWARM_TIME + PROFILE_TIME; ++t) {
       double recv_counter = -1;
       ssize_t n = rio_readn(connfd, (void *)&recv_counter, sizeof(double));
+	  fprintf(stderr, "Read %f\n", recv_counter);
       if (n != sizeof(double)) {
         break;
       }
@@ -429,6 +431,8 @@ profile:
       recv_rate = alpha * recv_rate + (1 - alpha) * recv_counter;
       double max_window_rate = shift_window(rate_window, WINDOW_SIZE, recv_rate);
       double max_delta = (max_window_rate - max_rate) / max_rate;
+
+	  fprintf(stderr, "Max window rate is %f, max_rate is %f, max_delta is %f\n", max_window_rate, max_rate, max_delta);
       
       if (max_delta >= -0.05 && max_delta <= 0.05) {
         max_rate = max_rate > max_window_rate ? max_rate : max_window_rate;
