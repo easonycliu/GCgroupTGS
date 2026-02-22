@@ -1,4 +1,7 @@
 # TGS
+
+**Compile hijack only:** from the repo root, run `./hijack/compile.sh` (requires Docker). No other setup needed for building the hijack libraries.
+
 ## 1. Introduction
 
 This repository contains one version of the source code for our NSDI'23 paper "Transparent GPU Sharing in Container Clouds for Deep Learning Workloads" [[Paper]](https://www.usenix.org/conference/nsdi23/presentation/wu)
